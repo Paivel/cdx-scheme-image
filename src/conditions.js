@@ -4,8 +4,8 @@
 //    typed this way in ChemDraw works too), 2. otherwise the conditions record of a Reactio Draw document.
 // Several such captions (multi-step schemes) give nothing: which step would the note mean?
 
-const X = require('../shared/cdx/cdx-reader.js');
-const { fileConditions } = require('../shared/cdx/reaction-conditions.js');
+import * as X from '../shared/cdx/cdx-reader.js';
+import { fileConditions } from '../shared/cdx/reaction-conditions.js';
 
 /** { temperature, time, atmosphere, other } (only the ones given), or null */
 function reactionConditions(buf) {
@@ -40,4 +40,4 @@ function fieldValue(text, key) {
   return m ? m[1].trim() : null;
 }
 
-module.exports = { reactionConditions, placeCondition, fieldValue };
+export { reactionConditions, placeCondition, fieldValue };
