@@ -3,6 +3,8 @@
 // Exact Mass = most abundant isotope of each element; m/z = isotopologue peaks relative to the highest one.
 // Isotope masses and abundances: IUPAC/CIAAW (representative isotopic composition).
 
+import { resolveLabel } from '../shared/cdx/abbreviations.js';
+
 const ISOTOPES = {
   H: [[1.00782503207, 0.999885], [2.0141017778, 0.000115]],
   D: [[2.0141017778, 1]],
@@ -178,7 +180,6 @@ function counterIon(label) {
     .replace(/[₀-₉]/g, (d) => String('₀₁₂₃₄₅₆₇₈₉'.indexOf(d)));
   if (!key) return null;
   try {
-    const { resolveLabel } = require('../shared/cdx/abbreviations.js');
     const r = resolveLabel(key);
     const atoms = r && r.group && r.group.atoms;
     const charge = atoms ? atoms.reduce((t, a) => t + (a.charge || 0), 0) : 0;
@@ -211,8 +212,6 @@ function cationFormula(saltFormula, labels) {
   return charge ? `${body}${Math.abs(charge) > 1 ? Math.abs(charge) : ''}${charge > 0 ? '+' : '-'}` : body;
 }
 
-module.exports = { ISOTOPES, parseFormula, massSpectrum, massLines, cationFormula, counterIon };
-
 /**
  * Caption lines for the picture under the structure, as ChemDraw writes them:
  * "Chemical Formula: C7H6O3" (digits subscript, charge superscript), "Exact Mass: …", "m/z: …" (wrapped).
@@ -241,4 +240,4 @@ function massCaption(formulaText, { maxChars = 60, minPercent = 1 } = {}) {
   return lines;
 }
 
-module.exports.massCaption = massCaption;
+export { ISOTOPES, parseFormula, massSpectrum, massLines, cationFormula, counterIon, massCaption };

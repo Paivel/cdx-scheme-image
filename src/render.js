@@ -3,11 +3,11 @@
 // Drawing parameters follow the document settings; defaults are the
 // ACS Document 1996 style (bond length 14.4 pt, line 0.6 pt, bold 2 pt,
 // hash spacing 2.5 pt, margin 1.6 pt, bond spacing 18 %, Arial 10 pt).
-const X = require('../shared/cdx/cdx-reader.js');
-const { gridLayout } = require('../shared/cdx/stoichiometry-grid.js');
-const { singleProductId: productIdOf, reactionSteps, objectIndex } = require('../shared/cdx/reaction-step.js');
-const { readStoichiometry } = require('../shared/cdx/stoichiometry-grid.js');
-const { renderRdGrid, conditionsOf, plainText } = require('./rd-table.js');
+import * as X from '../shared/cdx/cdx-reader.js';
+import { gridLayout } from '../shared/cdx/stoichiometry-grid.js';
+import { singleProductId as productIdOf, reactionSteps, objectIndex } from '../shared/cdx/reaction-step.js';
+import { readStoichiometry } from '../shared/cdx/stoichiometry-grid.js';
+import { renderRdGrid, conditionsOf, plainText } from './rd-table.js';
 
 const OBJ = {
   Document: 0x8000, Page: 0x8001, Group: 0x8002, Fragment: 0x8003, Node: 0x8004, Bond: 0x8005, Text: 0x8006,
@@ -689,5 +689,5 @@ function partLabels(buf, ids) {
   });
 }
 
-module.exports = { render, singleProductId, productIds, partLabels, reverseLabel };
+export { render, singleProductId, productIds, partLabels, reverseLabel };
 

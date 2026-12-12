@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.8.17 — 2026-12-12
+For the Obsidian community directory, whose review warns about every `require()`. Pictures, fields and notes are unchanged (the same files as with 1.8.16 for the example notes, in Obsidian 1.15.1).
+- The sources (`src/` and `shared/cdx/`) are written as ES modules: `import` / `export` instead of `require()` / `module.exports`. `tools/bundle.mjs` turns them back into the same CommonJS modules in one `main.js`, so `main.js` stays one readable file built without npm.
+- The table of chemical abbreviations is loaded with the plugin instead of on the first counter-ion lookup.
+
 ## 1.8.16 — 2026-12-12
 After the first review in the Obsidian community directory (no errors; these were its warnings). Pictures and notes are unchanged.
 - Regular expressions without unnecessary escapes; the no-break space in the reagent-table parser written as `\u00a0`; the "no note for this file" message goes to the debug console.

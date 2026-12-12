@@ -2,15 +2,15 @@
 // CDX Scheme Image — draws the reaction scheme and reagent table of a
 // ChemDraw .cdx or .cdxml file as an image and puts it under "Table" in the matching note.
 
-const { Plugin, Notice, TFile, PluginSettingTab, Setting, normalizePath } = require('obsidian');
-const { Buffer } = require('buffer');
-const { render, singleProductId, productIds, partLabels } = require('./render.js');
-const { productValues, placeField, productFormula, applyProductFields, productFieldNotices, fieldCount } = require('./yield.js');
-const { reactionConditions, placeCondition, fieldValue } = require('./conditions.js');
-const { massCaption, cationFormula } = require('./mass.js');
-const { readRd, readRdCdx } = require('./rd-table.js');
-const { cdxmlToCdx } = require('../shared/cdx/cdxml-to-cdx.js');
-const { noteMatchesFile, CHEMDRAW_EXTENSIONS } = require('../shared/cdx/note-match.js');
+import { Plugin, Notice, TFile, PluginSettingTab, Setting, normalizePath } from 'obsidian';
+import { Buffer } from 'buffer';
+import { render, singleProductId, productIds, partLabels } from './render.js';
+import { productValues, placeField, productFormula, applyProductFields, productFieldNotices, fieldCount } from './yield.js';
+import { reactionConditions, placeCondition, fieldValue } from './conditions.js';
+import { massCaption, cationFormula } from './mass.js';
+import { readRd, readRdCdx } from './rd-table.js';
+import { cdxmlToCdx } from '../shared/cdx/cdxml-to-cdx.js';
+import { noteMatchesFile, CHEMDRAW_EXTENSIONS } from '../shared/cdx/note-match.js';
 
 const DEFAULT_SETTINGS = {
   cdxFolder: 'Files',          // where .cdx files are watched ('' = whole vault)
@@ -35,7 +35,7 @@ const DEFAULT_SETTINGS = {
 const IMAGE_EXT = /\.(png|jpe?g|gif|webp|bmp|svg|tiff?)$/i;
 const DEBOUNCE_MS = 1500;
 
-module.exports = class CdxSchemeImagePlugin extends Plugin {
+export default class CdxSchemeImagePlugin extends Plugin {
   async onload() {
     this.settings = Object.assign({}, DEFAULT_SETTINGS, await this.loadData());
     // Startup redraw only touches files saved after the plugin was first enabled, so

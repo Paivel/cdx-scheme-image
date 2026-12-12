@@ -4,9 +4,9 @@
 // their unit, "—" for rows that do not apply to a solvent, and a Conditions table. ChemDraw's own files keep
 // the old drawing (render.js renderGrid).
 
-const X = require('../shared/cdx/cdx-reader.js');
-const { OBJ, P, PROPERTY_TYPES, cellText } = require('../shared/cdx/stoichiometry-grid.js');
-const { plainText, conditionsOf, conditionsFromRd } = require('../shared/cdx/reaction-conditions.js');
+import * as X from '../shared/cdx/cdx-reader.js';
+import { OBJ, P, PROPERTY_TYPES, cellText } from '../shared/cdx/stoichiometry-grid.js';
+import { plainText, conditionsOf, conditionsFromRd } from '../shared/cdx/reaction-conditions.js';
 
 /** The rd record of a CDXML text, or null */
 function readRd(cdxmlText) {
@@ -19,7 +19,6 @@ function readRd(cdxmlText) {
 // document (ChemDraw keeps such tags when it saves the file again)
 function readRdCdx(buf) {
   try {
-    const X = require('../shared/cdx/cdx-reader.js');
     let rd = null;
     (function find(o) {
       for (const c of o.children) {
@@ -221,4 +220,4 @@ function renderRdGrid(ctx, g, out, bounds, rd, conditions) {
   bounds.push({ left, right, top: top - 5 - fs, bottom });
 }
 
-module.exports = { readRd, readRdCdx, renderRdGrid, conditionsOf, conditionsFromRd, plainText, gridColumns, rolesFrom, rolesForGrid, valueText };
+export { readRd, readRdCdx, renderRdGrid, conditionsOf, conditionsFromRd, plainText, gridColumns, rolesFrom, rolesForGrid, valueText };

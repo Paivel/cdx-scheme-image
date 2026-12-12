@@ -2,9 +2,9 @@
 // Yield and molecular weight of the single product as ChemDraw's reagent table shows them, and the
 // yield:: / MW:: fields of the note.
 
-const X = require('../shared/cdx/cdx-reader.js');
-const { readStoichiometry } = require('../shared/cdx/stoichiometry-grid.js');
-const { entriesOf } = require('../shared/cdx/reactio-record.js');
+import * as X from '../shared/cdx/cdx-reader.js';
+import { readStoichiometry } from '../shared/cdx/stoichiometry-grid.js';
+import { entriesOf } from '../shared/cdx/reactio-record.js';
 
 /** Reagent-table column of the product `productId` (a single product column otherwise), or null */
 function productColumn(doc, productId) {
@@ -186,4 +186,4 @@ function fieldValue(text, key) {
   return m ? m[1].trim() : null;
 }
 
-module.exports = { productFormula, productValues, productYield, placeField, placeYield, formatYield, formatMass, applyProductFields, productFieldNotices, fieldCount };
+export { productFormula, productValues, productYield, placeField, placeYield, formatYield, formatMass, applyProductFields, productFieldNotices, fieldCount };
