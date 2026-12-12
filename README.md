@@ -2,7 +2,7 @@
 
 *Written for [Chemistry Lab Notebook for Obsidian](https://github.com/Paivel/chemistry-lab-notebook-for-obsidian), a vault for organic-chemistry lab notebooks. To start a notebook, download the whole vault: besides this plugin it brings the templates, the other plugins and their settings. The plugin then updates from the Community Plugins directory. Install it on its own only if you do not need the rest of the notebook.*
 
-*Formerly "ChemDraw Scheme Image". Not affiliated with or endorsed by Revvity Signals Software, Inc., the owner of the ChemDraw trademark; the plugin reads the CDX and CDXML file formats.*
+*Not affiliated with or endorsed by Revvity Signals Software, Inc., the owner of the ChemDraw trademark; the plugin reads the CDX and CDXML file formats.*
 
 Obsidian plugin (desktop) that draws `.cdx` and `.cdxml` reaction files (Reactio Draw, ChemDraw) — structures, arrows, captions and ChemDraw's reagent table — with the drawing settings saved in the file (ACS Document 1996 values are used only if the file has none) and inserts the image (SVG by default, or PNG) under the **Table** line of the matching reaction note.
 
