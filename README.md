@@ -22,6 +22,8 @@ Obsidian plugin (desktop) that draws ChemDraw reaction files (`.cdx` or `.cdxml`
 
 Source: `src/render.js` (SVG renderer), `src/main.js` (plugin); the ChemDraw reader, CDXML converter, reaction-step, reagent-table and note-matching code are in `shared/cdx/` and are bundled into `main.js` by `node build.mjs`.
 
+![A reaction note with the scheme and the reagent, product and conditions tables drawn from IM_1.cdxml, and yield:: and MW:: filled from the table](docs/reaction-note.png)
+
 ## Network, files and accounts
 None needed: the plugin makes no network requests and needs no account. It reads the `.cdx`/`.cdxml` files of the watched folder and writes only inside the vault — the scheme, product and mass pictures next to the reaction file, and the fields and the picture line of the matching note. Which values it wrote itself (so that it never clears a number you typed) is kept in Obsidian's local storage on this computer.
 
