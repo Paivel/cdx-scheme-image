@@ -86,7 +86,7 @@ function parseFormula(text) {
     const after = !apart && part.match(/([+-])(\d*)\s*$/);
     if (apart) { charge += Number(apart[1] || 1) * (apart[2] === '-' ? -1 : 1) * mult; part = part.slice(0, apart.index); }
     else if (after) { charge += Number(after[2] || 1) * (after[1] === '-' ? -1 : 1) * mult; part = part.slice(0, after.index); }
-    part = part.replace(/\s+/g, '').replace(/^\[([^\[\]]*)\]$/, '$1');
+    part = part.replace(/\s+/g, '').replace(/^\[([^[\]]*)\]$/, '$1');
     // a labelled atom is written with its mass number in brackets, as ChemDraw and Reactio Draw write it: C16H11N2[15N]
     if (!/^([A-Z][a-z]?\d*|\[\d+[A-Z][a-z]?\]\d*)+$/.test(part)) return null;
     for (const [, label, ln, el, n] of part.matchAll(/\[(\d+[A-Z][a-z]?)\](\d*)|([A-Z][a-z]?)(\d*)/g)) {

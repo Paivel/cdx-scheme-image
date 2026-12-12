@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.8.16 — 2026-12-12
+After the first review in the Obsidian community directory (no errors; these were its warnings). Pictures and notes are unchanged.
+- Regular expressions without unnecessary escapes; the no-break space in the reagent-table parser written as `\u00a0`; the "no note for this file" message goes to the debug console.
+- Description: `.cdx` and `.cdxml` files (Reactio Draw, ChemDraw).
+
 ## 1.8.15 — 2026-12-12
 Prepared for the Obsidian community directory (its warnings); pictures and notes are unchanged.
 - Timers use `window.setTimeout` / `window.clearTimeout`, which also work in pop-out windows.

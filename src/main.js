@@ -133,7 +133,7 @@ module.exports = class CdxSchemeImagePlugin extends Plugin {
 
   loadSince() {
     const key = `cdx-scheme-image-since:${this.app.vault.getName()}`;
-    let since = null;
+    let since;
     try { since = Number(window.localStorage.getItem(key)) || null; } catch { since = null; }
     if (!since) {
       since = Number(this.settings.since) || Date.now(); // data.json of 1.5.1 and earlier
@@ -310,7 +310,7 @@ module.exports = class CdxSchemeImagePlugin extends Plugin {
     if (!this.resolveDuplicate(cdx)) return false;
     const notes = this.findNotes(cdx);
     if (!notes.length) {
-      if (!quiet) console.log(`[cdx-scheme-image] no note for ${cdx.path}`);
+      if (!quiet) console.debug(`[cdx-scheme-image] no note for ${cdx.path}`);
       return false;
     }
     let png; let buf;

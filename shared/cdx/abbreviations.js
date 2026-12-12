@@ -217,7 +217,7 @@ const ADDUCT_DOT = /[·•∙⋅]|\s\*\s/;
 function hasAdductDot(label) {
   const t = String(label || '');
   if (!ADDUCT_DOT.test(t) || t.includes(',')) return false;
-  return t.split(ADDUCT_DOT).map((x) => x.trim()).filter(Boolean).every((p) => /^\d*\s*[A-Za-z(\[][^\s]*$/.test(p) && !/^[a-z]+$/.test(p));
+  return t.split(ADDUCT_DOT).map((x) => x.trim()).filter(Boolean).every((p) => /^\d*\s*[A-Za-z([][^\s]*$/.test(p) && !/^[a-z]+$/.test(p));
 }
 
 /** A label that stands alone and is read from its text (whole reagent, quaternary salt): its structure, or null */

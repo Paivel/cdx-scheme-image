@@ -100,7 +100,7 @@ const UNIT_ALIASES = {
 };
 /** "100.00mg" -> { value: 100, unit: 'mg' }; "1,5 mL" -> 1.5 mL; null if it is not a number + known unit */
 function parseQuantity(text) {
-  const m = String(text || '').replace(/ /g, ' ').trim().match(/^([-+]?\d+(?:[.,]\d+)?(?:[eE][-+]?\d+)?)\s*([^\d\s][^\s]*)?$/);
+  const m = String(text || '').replace(/\u00a0/g, ' ').trim().match(/^([-+]?\d+(?:[.,]\d+)?(?:[eE][-+]?\d+)?)\s*([^\d\s][^\s]*)?$/);
   if (!m) return null;
   const value = Number(m[1].replace(',', '.'));
   if (!Number.isFinite(value)) return null;

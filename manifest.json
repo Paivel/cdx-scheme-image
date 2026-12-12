@@ -1,9 +1,9 @@
 {
   "id": "cdx-scheme-image",
   "name": "CDX Scheme Image",
-  "version": "1.8.15",
+  "version": "1.8.16",
   "minAppVersion": "1.5.0",
-  "description": "Draws the reaction scheme and reagent table of .cdx and .cdxml files (ChemDraw, Reactio Draw) into the matching reaction note and fills pic::, Mass_pic::, yield::, MW:: and the condition fields.",
+  "description": "Draws the reaction scheme and reagent table of .cdx and .cdxml files (Reactio Draw, ChemDraw) into the matching reaction note and fills pic::, Mass_pic::, yield::, MW:: and the condition fields.",
   "author": "Pavel Sakharov",
   "isDesktopOnly": true
 }
